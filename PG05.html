@@ -1,519 +1,295 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matérias - Videoaulas</title>
-    <!-- Fontes parecidas com as do layout -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matérias - Videoaulas</title>
+<!-- Fontes parecidas com as do layout -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
 
-        body {
-            background-color: #132550; /* Azul escuro do topo */
-            font-family: 'Lora', Georgia, serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-        /* Cabeçalho */
-        header {
-            background-color: #132550;
-            padding: 25px 20px;
-            text-align: center;
-        }
+body {
+  background-color: #132550; /* Azul escuro do topo */
+  font-family: 'Lora', Georgia, serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-        header h1 {
-            color: #ffffff;
-            font-family: 'Amatic SC', Arial, Helvetica, sans-serif; /* Fonte fina e alongada */
-            font-size: 4.2rem;
-            font-weight: 400;
-            letter-spacing: 8px;
-            text-transform: uppercase;
-        }
+/* Cabeçalho */
+header {
+  background-color: #132550;
+  padding: 25px 20px;
+  text-align: center;
+}
 
-        /* Grade principal com as 48 matérias */
-        .container-grade {
-            flex: 1;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            border-top: 2px solid #08122b;
-            border-left: 2px solid #08122b;
-            background-color: #0e6cc4;
-        }
+header h1 {
+  color: #ffffff;
+  font-family: 'Amatic SC', Arial, Helvetica, sans-serif; /* Fonte fina e alongada */
+  font-size: 4.2rem;
+  font-weight: 400;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
 
-        /* Estilo de cada botão/pasta */
-        .card-materia {
-            background-color: #0e6cc4; /* Azul vibrante das células */
-            border-right: 2px solid #08122b;
-            border-bottom: 2px solid #08122b;
-            padding: 18px 15px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            text-decoration: none;
-            color: #ffffff;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
+/* Grade principal com as 48 matérias */
+.container-grade {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 2px solid #08122b;
+  border-left: 2px solid #08122b;
+  background-color: #0e6cc4;
+}
 
-        /* Efeito ao passar o mouse */
-        .card-materia:hover {
-            background-color: #157de0;
-            cursor: pointer;
-        }
+/* Estilo de cada botão/pasta */
+.card-materia {
+  background-color: #0e6cc4; /* Azul vibrante das células */
+  border-right: 2px solid #08122b;
+  border-bottom: 2px solid #08122b;
+  padding: 18px 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
 
-        .card-materia:active {
-            transform: scale(0.98);
-        }
+/* Efeito ao passar o mouse */
+.card-materia:hover {
+  background-color: #157de0;
+  cursor: pointer;
+}
 
-        /* Divisórias verticais mais grossas (separando os 3 blocos de 2 colunas) */
-        .card-materia:nth-child(6n + 2),
-        .card-materia:nth-child(6n + 4) {
-            border-right: 5px solid #050b1a;
-        }
+.card-materia:active {
+  transform: scale(0.98);
+}
 
-        /* Divisória horizontal mais grossa no meio da tabela (após a 4ª linha / item 24) */
-        .card-materia:nth-child(n + 19):nth-child(-n + 24) {
-            border-bottom: 5px solid #050b1a;
-        }
+/* Divisórias verticais mais grossas (separando os 3 blocos de 2 colunas) */
+.card-materia:nth-child(6n + 2),
+.card-materia:nth-child(6n + 4) {
+  border-right: 5px solid #050b1a;
+}
 
-        /* Ícone da pasta amarela */
-        .icone-pasta {
-            width: 44px;
-            height: 36px;
-            flex-shrink: 0;
-        }
+/* Divisória horizontal mais grossa no meio da tabela (após a 4ª linha / item 24) */
+.card-materia:nth-child(n + 19):nth-child(-n + 24) {
+  border-bottom: 5px solid #050b1a;
+}
 
-        /* Texto da matéria */
-        .nome-materia {
-            font-size: 1.05rem;
-            font-weight: 700;
-            line-height: 1.25;
-            text-align: center;
-            flex: 1;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-        }
+/* Ícone da pasta amarela */
+.icone-pasta {
+  width: 44px;
+  height: 36px;
+  flex-shrink: 0;
+}
 
-        /* Responsividade para telas menores */
-        @media (max-width: 1100px) {
-            .container-grade {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .card-materia:nth-child(n) {
-                border-right: 2px solid #08122b;
-                border-bottom: 2px solid #08122b;
-            }
-        }
+/* Texto da matéria */
+.nome-materia {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  flex: 1;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
 
-        @media (max-width: 650px) {
-            header h1 {
-                font-size: 2.8rem;
-                letter-spacing: 4px;
-            }
-            .container-grade {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+/* Responsividade para telas menores */
+@media (max-width: 1100px) {
+  .container-grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card-materia:nth-child(n) {
+    border-right: 2px solid #08122b;
+    border-bottom: 2px solid #08122b;
+  }
+}
+
+@media (max-width: 650px) {
+  header h1 {
+    font-size: 2.8rem;
+    letter-spacing: 4px;
+  }
+  .container-grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>MATÉRIAS - VIDEOAULAS</h1>
-    </header>
+<header>
+  <h1>MATÉRIAS - VIDEOAULAS</h1>
+</header>
 
-    <main class="container-grade">
-        
-        <!-- ================= LINHA 1 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.orghttps://youtu.be/zd8_NUqoZH4?si=KoFOlkbSlfiRNm9B">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Portuguesa</span>
-        </a>
+<main class="container-grade" id="grade-materias">
+  <!-- Os 48 botões serão inseridos aqui automaticamente pelo JavaScript -->
+</main>
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Portuguesa</span>
-        </a>
+<script>
+  // Seu JSON integrado diretamente na página
+  const dados = {
+    "materias": {
+      "portugues": [
+        { "link": "https://youtu.be/zd8_NUqoZH4?si=KoFOlkbSlfiRNm9B", "id": "01", "descricao": "" },
+        { "link": "https://youtu.be/LMaE0gAsI04?si=TjKA1T74IW27JDQ0", "id": "02", "descricao": "" },
+        { "link": "https://youtu.be/hA4ip53JcK8?si=i1Ozfjd7L5rPef5b", "id": "03", "descricao": "" },
+        { "link": "https://youtu.be/QYHrtSku8F4?si=J9pu5vIccKT5X3Wm", "id": "04", "descricao": "" }
+      ],
+      "matematica": [
+        { "link": "https://youtu.be/uaYFrtduFmI?si=hhu2g_F46I7-K8hO", "id": "05", "descricao": "" },
+        { "link": "https://youtu.be/uaYFrtduFmI?si=Z7v4ogyUY3iB3mqS", "id": "06", "descricao": "" },
+        { "link": "https://youtu.be/ddZHkCUcYRM?si=obhRORzHjXALHJBj", "id": "07", "descricao": "" },
+        { "link": "https://youtu.be/evXrGaI6SVc?si=MafwZPANttZ5YUpw", "id": "08", "descricao": "" }
+      ],
+      "redacao": [
+        { "link": "https://youtu.be/c3k83OEsCE4?si=fpKJaFrR-VZ0H2q2", "id": "09", "descricao": "" },
+        { "link": "https://youtu.be/VRQtqA3Fbeo?si=novQn_BFeg-T9eVx", "id": "10", "descricao": "" },
+        { "link": "https://youtu.be/QAVtMl8JsGE?si=1EqoUNWX_9GSmJW", "id": "11", "descricao": "" },
+        { "link": "https://youtu.be/g3D4sWMvydc?si=fkO8xkSpWbPCsXs1", "id": "12", "descricao": "" }
+      ],
+      "biologia": [
+        { "link": "https://youtu.be/I_KaAQV8hZw?si=nHTwR7BHR5a59HKT", "id": "13", "descricao": "" },
+        { "link": "https://youtu.be/bMwEgGaB1ZQ?si=v5mSVqBIAmkZ50Kf", "id": "14", "descricao": "" },
+        { "link": "https://youtu.be/3yhS9Ag78bg?si=2sW7HRT_8CnO228A", "id": "15", "descricao": "" },
+        { "link": "https://youtu.be/rjH2xzCwNx0?si=bd6OF-TOZDdHJHVp", "id": "16", "descricao": "" }
+      ],
+      "ingles": [
+        { "link": "https://youtu.be/AE3cwqdqXBc?si=mfNAu08OBpy4yWgj", "id": "17", "descricao": "" },
+        { "link": "https://youtu.be/Dm8NJIOadKE?si=BE6HGjV8xH1HpXwG", "id": "18", "descricao": "" },
+        { "link": "https://youtu.be/yFj4O4SBFZM?si=e2PazBB5v8t-X2P7", "id": "19", "descricao": "" },
+        { "link": "https://youtu.be/AE3cwqdqXBc?si=FD7PkLP3W9SdeiwY", "id": "20", "descricao": "" }
+      ],
+      "espanhol": [
+        { "link": "https://youtu.be/QYHv8ArRsF0?si=1aVcJo6-7ds9soCG", "id": "21", "descricao": "" },
+        { "link": "https://youtu.be/RS1pFfUdZTM?si=xH7Y8GgyrgVKfBRj", "id": "22", "descricao": "" },
+        { "link": "https://youtu.be/QYHv8ArRsF0?si=jL4Zf5G1t3RZSfNO", "id": "23", "descricao": "" },
+        { "link": "https://youtu.be/RS1pFfUdZTM?si=qb8BfBUDoOtDKPPJ", "id": "24", "descricao": "" }
+      ],
+      "quimica": [
+        { "link": "https://youtu.be/fVbgf7sLr8c?si=spdhiVkNvOo0Cx-x", "id": "25", "descricao": "" },
+        { "link": "https://youtu.be/7MMWcKBYkIM?si=-NACojW0KJm6-_xA", "id": "26", "descricao": "" },
+        { "link": "https://youtu.be/FDnxddw0P1g?si=gEcvaXF-Hht60v0h", "id": "27", "descricao": "" },
+        { "link": "https://youtu.be/29Hf9BoO1Kg?si=sP-rafjICtdgxXtc", "id": "28", "descricao": "" }
+      ],
+      "literatura": [
+        { "link": "https://youtu.be/A88aSuuwwCM?si=xnVQXYDmEzpkxdQl", "id": "29", "descricao": "" },
+        { "link": "https://youtu.be/WGZFBePibF0?si=nmgUWgJsvb4JTZ9F", "id": "30", "descricao": "" },
+        { "link": "https://youtu.be/7I7GnGRqnao?si=2QafnaEo_6Qto7A5", "id": "31", "descricao": "" },
+        { "link": "https://youtu.be/K3g7l1hIREw?si=ufj5-lkyEop1VNxE", "id": "32", "descricao": "" }
+      ],
+      "fisica": [
+        { "link": "https://youtu.be/wlTa_yTElGM?si=nIiiqcRlywWJEToQ", "id": "33", "descricao": "" },
+        { "link": "https://youtu.be/UQXowhLtv0k?si=iT0nRrNzRaU1Uwex", "id": "34", "descricao": "" },
+        { "link": "https://youtu.be/1oElVNKSMOE?si=G5y6pdcnj2PEq0Dc", "id": "35", "descricao": "" },
+        { "link": "https://youtu.be/BMrIHgI0PlU?si=004XoJ7meLJ9vXGh", "id": "36", "descricao": "" }
+      ],
+      "historia": [
+        { "link": "https://youtu.be/g66RQXUypB0?si=IGcPZC9zaXiptdlX", "id": "37", "descricao": "" },
+        { "link": "https://youtu.be/yvT6AW7ANA0?si=OdL31aPWltKkmBm-", "id": "38", "descricao": "" },
+        { "link": "https://youtu.be/PStBzaCylhE?si=f1yocCniYmT4iP35", "id": "39", "descricao": "" },
+        { "link": "https://youtu.be/i37k0Kty6XI?si=YB05bezN3HIJQfnk", "id": "40", "descricao": "" }
+      ],
+      "geografia": [
+        { "link": "https://youtu.be/Ie7oRolfIT4?si=3UJtUUpzoeYFRmwA", "id": "41", "descricao": "" },
+        { "link": "https://youtu.be/PfzEgS_mKfE?si=J-OXvDhqOG-XhNwk", "id": "42", "descricao": "" },
+        { "link": "https://youtu.be/BQlKNrpmhlM?si=me5qVqoYvwIT0R-o", "id": "43", "descricao": "" },
+        { "link": "https://youtu.be/KJqWFGEMbNc?si=zeZJl_WlY6Oy9uuK", "id": "44", "descricao": "" }
+      ],
+      "arte": [
+        { "link": "https://youtu.be/EH0x6Yw410g?si=QtkXEiGvuM2qdEa8", "id": "45", "descricao": "" },
+        { "link": "https://www.youtube.com/live/sSU6sYqNRDk?si=C1h-4-eVawaySzIv", "id": "46", "descricao": "" },
+        { "link": "https://youtu.be/O58CXxcvbCQ?si=DBGfbSnDib8-zTLA", "id": "47", "descricao": "" },
+        { "link": "https://youtu.be/5-tQS59DRFg?si=Wm4V3t5GpTyCRPuc", "id": "48", "descricao": "" }
+      ]
+    }
+  };
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Matemática</span>
-        </a>
+  // Nomes formatados para exibição nos botões
+  const nomesFormatados = {
+    portugues: "Língua<br>Portuguesa",
+    matematica: "Matemática",
+    fisica: "Física",
+    ingles: "Língua<br>Inglesa",
+    quimica: "Química",
+    biologia: "Biologia",
+    espanhol: "Língua<br>Espanhola",
+    literatura: "Literatura",
+    historia: "História",
+    geografia: "Geografia",
+    arte: "Artes",
+    redacao: "Redação"
+  };
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Matemática</span>
-        </a>
+  // Ordem exata das 8 linhas x 6 colunas do seu layout original
+  const layoutGrade = [
+    // Linha 1
+    { chave: "portugues", indice: 0 }, { chave: "portugues", indice: 1 },
+    { chave: "matematica", indice: 0 }, { chave: "matematica", indice: 1 },
+    { chave: "fisica", indice: 0 }, { chave: "fisica", indice: 1 },
+    // Linha 2
+    { chave: "portugues", indice: 2 }, { chave: "portugues", indice: 3 },
+    { chave: "matematica", indice: 2 }, { chave: "matematica", indice: 3 },
+    { chave: "fisica", indice: 2 }, { chave: "fisica", indice: 3 },
+    // Linha 3
+    { chave: "ingles", indice: 0 }, { chave: "ingles", indice: 1 },
+    { chave: "quimica", indice: 0 }, { chave: "quimica", indice: 1 },
+    { chave: "biologia", indice: 0 }, { chave: "biologia", indice: 1 },
+    // Linha 4
+    { chave: "ingles", indice: 2 }, { chave: "ingles", indice: 3 },
+    { chave: "quimica", indice: 2 }, { chave: "quimica", indice: 3 },
+    { chave: "biologia", indice: 2 }, { chave: "biologia", indice: 3 },
+    // Linha 5
+    { chave: "espanhol", indice: 0 }, { chave: "espanhol", indice: 1 },
+    { chave: "literatura", indice: 0 }, { chave: "literatura", indice: 1 },
+    { chave: "historia", indice: 0 }, { chave: "historia", indice: 1 },
+    // Linha 6
+    { chave: "espanhol", indice: 2 }, { chave: "espanhol", indice: 3 },
+    { chave: "literatura", indice: 2 }, { chave: "literatura", indice: 3 },
+    { chave: "historia", indice: 2 }, { chave: "historia", indice: 3 },
+    // Linha 7
+    { chave: "geografia", indice: 0 }, { chave: "geografia", indice: 1 },
+    { chave: "arte", indice: 0 }, { chave: "arte", indice: 1 },
+    { chave: "redacao", indice: 0 }, { chave: "redacao", indice: 1 },
+    // Linha 8
+    { chave: "geografia", indice: 2 }, { chave: "geografia", indice: 3 },
+    { chave: "arte", indice: 2 }, { chave: "arte", indice: 3 },
+    { chave: "redacao", indice: 2 }, { chave: "redacao", indice: 3 }
+  ];
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Física</span>
-        </a>
+  const container = document.getElementById("grade-materias");
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Física</span>
-        </a>
+  // Cria e insere cada botão na grade
+  layoutGrade.forEach(item => {
+    const video = dados.materias[item.chave][item.indice];
+    const nomeExibicao = nomesFormatados[item.chave];
 
-        <!-- ================= LINHA 2 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Portuguesa</span>
-        </a>
+    const linkElemento = document.createElement("a");
+    linkElemento.href = video.link;
+    linkElemento.target = "_blank";
+    linkElemento.rel = "noopener noreferrer";
+    linkElemento.className = "card-materia";
+    linkElemento.title = video.descricao || `Aula ${video.id}`;
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Portuguesa</span>
-        </a>
+    linkElemento.innerHTML = `
+      <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
+        <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
+      </svg>
+      <span class="nome-materia">${nomeExibicao}</span>
+    `;
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Matemática</span>
-        </a>
+    container.appendChild(linkElemento);
+  });
+</script>
 
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Matemática</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Física</span>
-
-
- <!-- ================= LINHA 3 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Física</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Inglesa</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Inglesa</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Química</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Química</span>
-
-             <!-- ================= LINHA 4 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Biologia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Biologia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Inglesa</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Inglesa</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Química</span>
-
-             <!-- ================= LINHA 5 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Química</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Biologia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Biologia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Espanhola</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Espanhola</span>
-
-             <!-- ================= LINHA 6 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Literatura</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Literatura</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">História</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">História</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Espanhola</span>
-
-             <!-- ================= LINHA 7 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Língua<br>Espanhola</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Literatura</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Literatura</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">História</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">História</span>
-
-             <!-- ================= LINHA 8 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Geografia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Geografia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Artes</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Artes</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Redação</span>
-
-             <!-- ================= LINHA 9 ================= -->
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Redação</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Geografia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Geografia</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Artes</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Artes</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Redação</span>
-        </a>
-
-        <a href="#" target="_blank" class="card-materia">
-            <svg class="icone-pasta" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-                <path d="M4 0H24L30 8H60C62.2091 8 64 9.79086 64 12V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V4C0 1.79086 1.79086 0 4 0Z" fill="#E5C116"/>
-                <path d="M0 12H64V48C64 50.2091 62.2091 52 60 52H4C1.79086 52 0 50.2091 0 48V12Z" fill="#FCE029"/>
-            </svg>
-            <span class="nome-materia">Redação</span>
+</body>
+</html>
